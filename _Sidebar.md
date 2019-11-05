@@ -1,3 +1,3 @@
-* [Home](Home.md)
+* [[Home|Home]]
   * Sections
-  * [FileSystem](FileSystem.md)
+  * [[FileSystem|FileSystem]]

@@ -7,4 +7,4 @@
  
  ## File system extensions
  A number of extensions to make working with FileInfo and DirectoryInfo easier.
- See [FileSystem](FileSystem.md) for details.
+ See [[FileSystem|FileSystem]] for details.
