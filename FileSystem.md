@@ -18,6 +18,11 @@ var text = File.ReadAllText(file.FullName);
 var text2 = file.ReadAllText();
 ```
 
+There are also a number of Handy helpers, such as _Touch_.
+
+And some more complex helper, such as _TreeCUD_ to get 
+differences between folders.
+
 ## FileInfoFileExtensions
 Map System.IO.File and System.IO.Directory methods to corresponding 
 FileInfo and Directory info extensions.
@@ -77,6 +82,18 @@ Get child directory.
 
 **Prune**
 Recursive remove all child folders that have no files.
+
+**Merge**
+Copy new and optionally updated files from one folder to another.
+
+**TreeCUD**
+Get list of **C**reated **U**pdated and **D**eleted
+files between two directory trees.
+Files are matched based on their relative paths.
+
+**TreeSameFiles**
+Compare two directories, create a list
+of files with same relative paths in both.
 
 ## HandyPaths
 Helpers for oft used paths.
