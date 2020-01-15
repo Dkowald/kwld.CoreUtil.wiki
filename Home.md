@@ -8,3 +8,6 @@
  ## File system extensions
  A number of extensions to make working with FileInfo and DirectoryInfo easier.
  See [[FileSystem|FileSystem]] for details.
+
+ ## Stream extensions
+ Things to help when working with streams.

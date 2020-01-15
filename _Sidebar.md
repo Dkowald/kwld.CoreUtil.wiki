@@ -1,3 +1,3 @@
 * [[Home|Home]]
-  * Sections
   * [[FileSystem|FileSystem]]
+  * [[Streams|Streams]]
