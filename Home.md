@@ -7,4 +7,13 @@
  
  ## File system extensions
  A number of extensions to make working with FileInfo and DirectoryInfo easier.
+
+ Many of the extension are to make it easier to code with FileInfo / Directory info 
+ without resorting to strings.
+
+ There are also some basic 'missing pieces' to help, such as __Touch__.
+
+ And some more complex helpers, like __Merge__ to sync files between folder trees.
+
  See [[FileSystem|FileSystem]] for details.
+  

@@ -1,9 +1,12 @@
 # Overview
+A set of extensions to help working with the file system.
+
+## Bread and butter
 While using FileInfo and DirectoryInfo, I continually found myself 
 reverting back to using strings for full paths etc.
 
-I use these so I can stay with FileInfo / DirectoryInfo rather than 
-string paths.
+These extensions started so I could leverage FileInfo and DirectoryInfo objects;
+rather than string paths.
 
 For example
 ```cs
@@ -13,90 +16,90 @@ var file = new FileInfo("c:/tmp");
 
 //Using System.IO.File utility
 var text = File.ReadAllText(file.FullName);
+Path.ChangeExtension(text.FullName, ".xxx");
 
 //Using System.IO.FileInfo extension
 var text2 = file.ReadAllText();
+file.ChangeExtension(".xxx");
 ```
+**FromFileExtensions** 
+maps System.IO.File methods to corresponding 
+FileInfo and DirectoryInfo extensions.
 
-There are also a number of Handy helpers, such as _Touch_.
-
-And some more complex helper, such as _TreeCUD_ to get 
-differences between folders.
-
-## FileInfoFileExtensions
-Map System.IO.File and System.IO.Directory methods to corresponding 
-FileInfo and Directory info extensions.
-
-Using these extensions, If you can do it with System.IO.File; you can do it with 
-FileInfo. e.g. File.AppendAllLines has a corresponding FileInfo extension.
-
-## FileInfoPathExtensions
-Map System.IO.Path methods to FileInfo and DirectoryInfo extension.
-
-With this methods such as Path.GetExtension map to corresponding FileInfo extension.
-
-## DirectoryInfoDirectoryExtensions
-Map System.IO.Directory to corresponding DirectoryInfo extensions.
+**FromDirectoryExtensions**
+maps System.IO.Directory to corresponding DirectoryInfo extensions.
 e.g Directory.SetCurrentDirectory maps naturally to DirectoryInfo.SetCurrentDirectory
 
-## FileDirectoryExtensions
-Some System.IO.File methods map naturally to use both FileInfo and DirectoryInfo
+**FromPathExtensions**
+Map System.IO.Path methods to FileInfo and DirectoryInfo extension. e.g
+Path.GetExtension map to FileInfo.GetExtension.
 
-FileInfo.MoveTo(DirectoryInfo) - Move file to specified directory.
+## Helper Extensions
+A mixed bag of simple helpers. 
 
-## FileSystemInfoExtensions
-Generally usefull extensions for File system objects.
-Common for both Files and directory objects.
+| Extension | Description |
+| --------- | ----------- |
+| **DirectoryInfo**|
+|Touch    | Update the LastWriteTime of a directory |
+|GetFile  | Get a file using a series of sub-path strings |
+|GetFolder| Get a folder using a series of sub path strings |
+| **FileInfo**|
+|Touch | Update the LastWriteTime of a file |
+| **FileSystemInfo**|
+|Exists() | Calls refresh, then returns result from Exist |
+|AsUri    | Converts item to Uri. Directories have a trailing '/'  |
 
-**Touch** 
-Create item (if missing) and update LastWrite to latest. 
-Optionally set LastWrite to particular value.
+## Override Extensions
+These provide override on standard FileInfo / Directory info
+methods so they take FileInfo or DirectoryInfo objects rather than 
+strings.
 
-**EnsureDelete**
-Delete the item from the file system; 
-safe if it doesnt currently exist.
+The Destination item is refreshed and returned.
 
-**Exists()**
-Combines Refresh() with Exists to give a more acurate 
-tests for existance.
+If needed, destination directory is created (if needed).
 
-**AsUri**
-Create Uri for the given file system object.
-Always appends a '/' for folders. 
+e.g 
+FileInfo.MoveTo
 
-## FileInfoExtensions
-Generally usefull extension particular to a file.
+| Extension | Description |
+| --------- | ----------- |
+| **FileInfo** |
+| CopyTo | Copy file over another, or into a directory (creates parent directories if needed) |
+| MoveTo | Move source file to target file (optional overwrite) or target directory |
+| Replace | Replace destination with source file, optional backup destination and ignoreErrors|
+| **DirectoryInfo**|
+| MoveTo | Move source directory to target directory |
 
-**EnsureCreate()**
-Create the file, if it doesnt exist.
-Will cerate directory structure if needed.
+## Chain Extensions
+Methods to provide a chaining style interface for some operations.
 
-## DirectoryInfoExtensions
-Generally useful extensions particular to a Directory
+After performing the action (create / delete);
+these extension(s) use Refresh() and return the source object.
 
-**GetFile**
-Get child file inside directory. 
+Making a chainable method to improve code readability.
+```c#
+var f = new FileInfo("c:/temp/Me").EnsureExists();
+Assert.IsTrue(f.Exists);
+``` 
 
-**GetFolder**
-Get child directory.
+| Extension | Description |
+| --------- | ----------- |
+|EnsureDelete| Delete file / directory; return refreshed object |
+|EnsureExists| Create file / directory; return refreshed object |
 
-**Prune**
-Recursive remove all child folders that have no files.
+## TreeExtensions
+Some extensions that operator on items in a Directory
 
-**Merge**
-Copy new and optionally updated files from one folder to another.
-
-**TreeCUD**
-Get list of **C**reated **U**pdated and **D**eleted
-files between two directory trees.
-Files are matched based on their relative paths.
-
-**TreeSameFiles**
-Compare two directories, create a list
-of files with same relative paths in both.
+| Extension | Description |
+| --- | --- |
+|Prune| Recursive remove empty directories |
+| TreeCUD | Compare two directories returning the **C**reated **U**pdated and **D**eleted matching relative paths.|
+| TreeSameFiles | Find files in other directory that have same relative path|
+| Merge| Copy new (and optional updated) files from source to current directory. |
+| MergeForce | Merge that copies all files from source to target directory. |
 
 ## HandyPaths
 Helpers for oft used paths.
 
 **Home**
-Path for current user home folder. Windows and Linux friendly.
+> Path for current user home folder. Windows and Linux friendly.
