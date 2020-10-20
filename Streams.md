@@ -6,7 +6,6 @@ Extension to help working with .NET Streams
 | TeeStream | Write to multiple streams at once |
 | Text Read Write | Sugar for text writer and reader |
 
-
 ## TeeStream
 Named after the unix Tee command;
 this writes data to multiple streams at once.

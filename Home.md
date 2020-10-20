@@ -4,7 +4,6 @@
  Over time my code has out grown this simple approach,
  hense this nuget package.
 
- 
  ## File system extensions
  A number of extensions to make working with FileInfo and DirectoryInfo easier.
 
@@ -16,4 +15,16 @@
  And some more complex helpers, like __Merge__ to sync files between folder trees.
 
  See [[FileSystem|FileSystem]] for details.
-  
+ 
+## Streams 
+Helper to work with streams. 
+Easier to read and write lines. 
+A __Tee__ stream.
+
+See [[Streams|Streams]] for details.
+
+## Strings
+Find / Split / Merge helpers to work with strings more naturally.
+Helper to convert a string to a stream.
+
+See [[Strings|Strings]] for details.
