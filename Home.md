@@ -1,3 +1,11 @@
+ # 301 - Redirect.
+Rather than maintain a separate git repository for wiki documentation;
+the main source now includes a docs folder for these files.
+
+Please visit : https://github.com/Dkowald/kwld.CoreUtil/blob/master/docs/Home.md
+
+Note: you can get version specific docs by selecting the appropriate tag.
+
  # Overview
  For a while I've been using [GitPackage](https://github.com/Dkowald/GitPackage) to manage a set of handy extension I use for various projects.
 
